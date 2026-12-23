@@ -80,6 +80,27 @@ test_that("checkboxgroup tag", {
   )
 
   expect_true(grepl("media-list", checkbox_group[[2]]$attribs$class))
+
+  checkbox_named <- f7CheckboxGroup(
+    inputId = "checkboxgroup_named",
+    label = "Choose a variable:",
+    choices = c("Miles/(US) gallon" = "mpg", "Displacement" = "disp"),
+    selected = "disp"
+  )
+  inputs_named <- htmltools::tagQuery(checkbox_named[[2]])$
+    find("input")$
+    selectedTags()
+  titles_named <- htmltools::tagQuery(checkbox_named[[2]])$
+    find(".item-title")$
+    selectedTags()
+  expect_identical(
+    vapply(inputs_named, function(x) x$attribs$value, character(1), USE.NAMES = FALSE),
+    c("mpg", "disp")
+  )
+  expect_identical(
+    vapply(titles_named, function(x) x$children[[1]], character(1), USE.NAMES = FALSE),
+    c("Miles/(US) gallon", "Displacement")
+  )
 })
 
 test_that("checkboxgroup works as expected", {

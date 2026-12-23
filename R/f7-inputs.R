@@ -1701,6 +1701,8 @@ createOptions <- function(
     }
   }
 
+  choice_names <- names(choices)
+
   lapply(X = seq_along(choices), function(i) {
     shiny::tags$li(
       shiny::tags$label(
@@ -1714,7 +1716,7 @@ createOptions <- function(
           type = type,
           name = inputId,
           value = if (has_media_list) {
-            names(choices)[[i]] %OR% i
+            choice_names[[i]] %OR% i
           } else {
             choices[[i]]
           },
@@ -1728,7 +1730,16 @@ createOptions <- function(
           if (has_media_list) {
             choices[[i]]
           } else {
-            shiny::tags$div(class = "item-title", choices[[i]])
+            choice_label <- if (
+              !is.null(choice_names) &&
+                !is.na(choice_names[i]) &&
+                nzchar(choice_names[i])
+            ) {
+              choice_names[i]
+            } else {
+              choices[[i]]
+            }
+            shiny::tags$div(class = "item-title", choice_label)
           }
         )
       )
